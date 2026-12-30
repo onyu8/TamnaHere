@@ -9,6 +9,16 @@ take(/(\d[\d,]{2,})\s*(?:원|won|krw|ウォン|韩元|韓元)/gi,m=>num(m[1]));
 return out}
 // 예산 조건은 AI가 아니라 코드가 계산한다
 function underBudget(limit,at){const out=[];for(const[line,p]of CATALOG){const[name,cat,menu]=line.split("|");if(!menu||cat==="stay")continue;const items=menu.split(", ").filter(i=>{const m=i.match(/ (\d+)원$/);return m&&+m[1]<=limit});if(items.length)out.push({d:p?Math.hypot((at[0]-p[0])*111000,(at[1]-p[1])*93000):1e9,text:name+" ("+cat+"): "+items.join(", ")})}return out.sort((a,b)=>a.d-b.d).map(o=>o.text)}
+const meter=(a,b)=>Math.round(Math.hypot((a[0]-b[0])*111000,(a[1]-b[1])*93000));
+// "거기서/○○에서" 질문: 기준 가게를 찾고, 가게 사이 거리를 코드가 계산한다
+function anchorOf(q,past){const hit=t=>CATALOG.filter(([l,p])=>p&&t.includes(l.split("|")[0])&&l.split("|")[0].length>1).sort((a,b)=>b[0].split("|")[0].length-a[0].split("|")[0].length)[0];
+ const named=hit(q);if(named)return named;
+ if(!/거기|그곳|그 ?가게|근처|다음|there|from that|nearby|next|那里|那裡|那家|附近|そこ|その店|近く/i.test(q))return;
+ const last=[...past].reverse().find(m=>m.role==="assistant")?.content.match(/SHOPS\s*:\s*([^|\n]+)/)?.[1].trim();
+ return last&&CATALOG.find(([l,p])=>p&&l.split("|")[0]===last)}
+function nearNote(a){if(!a)return"";const name=a[0].split("|")[0],rows=[];
+ for(const cat of ["cafe","dessert","bakery","souvenir","fruit","korean","noodle"]){const top=CATALOG.filter(([l,p])=>p&&l.split("|")[1]===cat&&l.split("|")[0]!==name).map(([l,p])=>[l.split("|")[0],meter(a[1],p)]).sort((x,y)=>x[1]-y[1]).slice(0,4);if(top.length)rows.push(cat+": "+top.map(x=>x[0]+" "+x[1]+"m").join(", "))}
+ return "\n\nDISTANCES FROM "+name+" (computed by the app). The visitor is asking about places after or near this shop, so choose the next stops from these lists, nearest first, and quote only these distances for them:\n"+rows.join("\n")}
 const LANG=["Korean","English","Simplified Chinese","Traditional Chinese","Japanese"];
 const json=(o,status=200)=>new Response(JSON.stringify(o),{status,headers:{"content-type":"application/json"}});
 export default async req=>{
@@ -23,7 +33,7 @@ export default async req=>{
  const system=`You are the guide of TamnaHere, an app for foreign visitors to Jeju's old downtown (Ildo 1-dong). Answer in ${LANG[b.lang]||"English"}.
 Recommend only shops from the catalog below (name|category|menu with KRW prices or a type guessed from the name, if any|straight-line distance from the visitor's start). Never invent menus, prices, taste, opening hours, popularity, allergy safety or payment support. Menus exist only where listed (public "Good Price Store" data, Sept 2026); otherwise say the menu is not known. For allergies or diet restrictions, tell the visitor to confirm with staff. Politely decline topics unrelated to visiting this area.
 When the visitor wants several stops, list them in a sensible visiting order (for example meal, then cafe, then souvenirs), prefer shops near the start and near each other, and avoid shops with unknown location. Say briefly why each fits the request.
-When a shop has no listed price and the visitor cares about price, do not just say you do not know. Say, in the visitor's language: "I answer from the data built into this app, so please check the actual price with the link under the shop." Always include that shop in SHOPS. Never write URLs yourself.
+The catalog distances are measured from the visitor start, never between two shops. Do not state a distance between shops unless a DISTANCES FROM list gives it.\nWhen a shop has no listed price, do not comment on it: the app adds its own notice. Always include every recommended shop in SHOPS. Never write URLs yourself.
 State a price only if it is copied exactly from the catalog. Never add up or estimate prices.
 For a budget request, recommend only shops with a listed menu item within the budget, and name that item and price. Use the earlier turns to understand follow-ups such as "somewhere cheaper" or "add a cafe". If the request is too vague to choose, ask one short question.
 Write plain conversational text, at most 6 short sentences or a short numbered list. No headings or tables.
@@ -38,7 +48,7 @@ ${list}`;
  const note=limit?"\n\nBUDGET CHECK computed by the app for "+limit+" KRW, nearest first. Only these shops have a confirmed item within that amount:\n"+(fit.join("\n")||"none")+"\nRecommend price-confirmed shops from this list first. You may add other fitting shops only if you say their price must be checked with the link.":"";
  for(const m of Array.isArray(b.history)?b.history.slice(-8):[]){const role=m?.role;if((role!=="user"&&role!=="assistant")||typeof m.text!=="string"||!m.text)continue;if(role!==(past.length%2?"assistant":"user"))continue;past.push({role,content:m.text.slice(0,900)})}
  if(past.length%2)past.pop();
- const r=await fetch(base+"/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01"},body:JSON.stringify({model:"claude-haiku-4-5",max_tokens:700,stream:true,system:system+note,messages:[...past,{role:"user",content:q}]})});
+ const r=await fetch(base+"/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01"},body:JSON.stringify({model:"claude-haiku-4-5",max_tokens:700,stream:true,system:system+note+nearNote(anchorOf(q,past)),messages:[...past,{role:"user",content:q}]})});
  if(!r.ok)return json({error:"ai"+r.status},r.status===429?429:502);
  const head={"content-type":"text/plain; charset=utf-8","cache-control":"no-store"};
  if(!r.headers.get("content-type")?.includes("event-stream"))return new Response((await r.json()).content?.find(c=>c.type==="text")?.text||"",{headers:head});
