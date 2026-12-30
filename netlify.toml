@@ -1,0 +1,3 @@
+[build]
+  base = "TamnaHere_v12"
+  publish = "."
