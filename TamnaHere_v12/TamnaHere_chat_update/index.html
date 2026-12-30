@@ -1,0 +1,180 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TamnaHere</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.min.css">
+<style>#chat{position:fixed;inset:0;z-index:2500;background:#fff;display:flex;flex-direction:column;max-width:520px;margin:auto;padding:12px}#chat[hidden]{display:none}#log{flex:1;overflow:auto;overscroll-behavior:contain}.chead{display:flex;justify-content:space-between;margin:0}#chat form{align-items:flex-end}textarea#ask{font:inherit;resize:none;border:1px solid #ffc4ab;border-radius:10px;padding:8px}#log .shop{display:block;width:100%;text-align:left;white-space:normal;margin-top:6px}.shop small{display:block}.warn{display:block;color:#9a3412;margin-top:6px}.nv{font-size:.85rem;margin-top:2px}.sug button{display:block;white-space:normal;text-align:left;margin-top:6px}.dots{animation:blink 1s infinite alternate}@keyframes blink{to{opacity:.3}}.msg{background:var(--s);border-radius:12px;padding:8px 12px;margin:8px 0;white-space:pre-wrap}.msg.u{background:#e8f0fc;margin-left:40px}#chat form{display:flex;gap:6px}#ask{flex:1;min-width:0}.good{background:#15803d}.menu button{display:block;width:100%;text-align:left;margin-top:4px;white-space:normal}.tr{color:#555;font-size:.9rem;font-weight:400}#live{position:absolute;left:8px;bottom:8px;z-index:1001}#guide{position:absolute;left:8px;right:8px;bottom:52px;z-index:1001;background:#fff;border:2px solid #1d6fd8;border-radius:10px;padding:6px 10px;font-weight:700;font-size:.9rem}#guide[hidden]{display:none}.tag.demo{background:#6b4bd1}.coupon{border:2px dashed #6b4bd1;background:#fff;border-radius:10px;padding:10px;margin-top:6px}#st{width:100%;margin-top:8px}#sr button{display:block;width:100%;text-align:left;white-space:normal;margin-top:4px}#ob{position:fixed;inset:0;background:#fff;z-index:3000;overflow:auto;padding:20px}#ob[hidden]{display:none}#ob>div{max-width:480px;margin:auto}#ob h2{color:var(--o);margin:0 0 4px}#ob h3{font-size:1rem;margin:18px 0 8px}.chips{display:flex;flex-wrap:wrap;gap:8px}.wide{display:block;width:100%;margin-top:12px;padding:12px}.num{background:#e0481a;color:#fff;border:2px solid #fff;border-radius:50%;text-align:center;font:700 14px/26px system-ui}.pin{background:#f29f05;border:2px solid #0b5563;border-radius:50%}.many{background:#0b5563;color:#fff;border-radius:14px;text-align:center;font:700 13px/26px system-ui;border:2px solid #fff}.pop button{display:block;border:0;padding:4px 0;text-align:left;white-space:normal}:root{color-scheme:light;--o:#ff6b35;--s:#ffe5d9}*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans KR",sans-serif;background:#fff;color:#333;line-height:1.45}
+.app{max-width:520px;margin:auto;height:100vh;height:100dvh;display:flex;flex-direction:column}
+.mapbox{position:relative;height:38%;flex:none}#map,#map iframe{width:100%;height:100%;border:0;z-index:0}
+.top{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:6px;background:var(--s);padding:8px;border-radius:16px;z-index:1000}
+input,select,button{font:inherit;border:1px solid #ffc4ab;border-radius:10px;background:#fff;color:#333;padding:7px 10px}#q{flex:1;min-width:0}#lang{width:96px;padding:7px 4px}#plan{padding:7px 8px;background:var(--o);color:#fff;border-color:var(--o);font-weight:700}.nav{margin-top:6px;background:var(--o);color:#fff;border-color:var(--o);font-weight:700}
+button{cursor:pointer;white-space:nowrap}button.on{background:var(--o);border-color:var(--o);color:#fff;font-weight:700}
+.bar{display:flex;gap:6px;overflow-x:auto;padding:8px;flex:none}#cats button,#opts button{border-radius:20px}
+.sheet{flex:1;overflow:auto;padding:0 12px 20px;border-radius:18px 18px 0 0;border-top:1px solid #ffd0bc}h1{font-size:1.15rem;margin:10px 0 0;color:var(--o)}
+.card{background:var(--s);border:1px solid #ffc4ab;border-radius:14px;padding:12px;margin:8px 0}.head{display:flex;gap:8px;justify-content:space-between}
+.tag{display:inline-block;background:var(--o);color:#fff;border-radius:12px;padding:1px 9px;font-size:.78rem;font-weight:700;margin-right:4px}
+a.l{display:inline-block;margin:6px 12px 0 0;color:#c2410c;font-weight:700}.say{font-size:1.2rem;font-weight:700;background:#fff;padding:8px;border-radius:8px;margin:4px 0}small{color:#777}#fab{position:absolute;right:10px;bottom:24px;z-index:1002;width:56px;height:56px;border-radius:50%;padding:0;font-size:26px;background:var(--o);border:3px solid #fff;box-shadow:0 3px 10px #0005}#guide{bottom:88px}.app{overflow:hidden}#grip{flex:none;height:24px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none;user-select:none}#grip i{width:48px;height:5px;border-radius:3px;background:#c9c9c9}</style></head><body><div id="ob"></div><div id="chat" hidden></div><div class="app"><div class="mapbox"><div id="map"></div><button id="live" data-live="1" aria-pressed="false"></button><div id="guide" role="status" hidden></div><button id="fab" data-chat="open">💬</button><div class="top"><input id="q"><button id="plan" data-ob="plan"></button><select id="lang" aria-label="Language"><option value="1">English</option><option value="2">简体中文</option><option value="3">繁體中文</option><option value="4">日本語</option><option value="0">한국어</option></select></div></div>
+<div id="grip" role="button" tabindex="0"><i></i></div><div class="bar" id="opts"></div><div class="bar" id="cats"></div><div class="sheet"><h1 id="title"></h1><small id="info"></small><div id="list"></div><button id="more"></button></div></div>
+<script src="data.js"></script><script src="good.js"></script><script src="coords.js"></script><script src="roads.js"></script><script src="places.js"></script><script src="names.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<script>
+// [한, 영, 간, 번, 일]
+const C={cafe:"카페|Cafe|咖啡|咖啡|カフェ",bakery:"베이커리|Bakery|面包|麵包|パン",dessert:"떡·디저트|Sweets|甜点|甜點|スイーツ",korean:"음식점|Restaurant|餐厅|餐廳|食堂",noodle:"면 요리|Noodles|面食|麵食|麺類",meat:"고기·치킨|Meat & chicken|肉类炸鸡|肉類炸雞|肉・チキン",seafood:"해산물|Seafood|海鲜|海鮮|海鮮",snack:"분식·간편식|Street food|小吃|小吃|軽食",world:"세계음식|World food|异国料理|異國料理|各国料理",bar:"주점|Bar|酒馆|酒館|居酒屋",fruit:"감귤·과일|Fruit|柑橘水果|柑橘水果|果物",souvenir:"기념품·특산|Souvenirs|纪念品|紀念品|お土産",clothes:"의류|Clothing|服装|服飾|衣料",shoes:"신발·가방|Shoes & bags|鞋包|鞋包|靴・鞄",accessory:"안경·액세서리|Accessories|眼镜饰品|眼鏡飾品|眼鏡・アクセ",beauty:"뷰티·미용|Beauty|美妆美发|美妝美髮|美容",grocery:"식료품|Grocery|食品|食品|食料品",living:"생활용품|Living|生活用品|生活用品|生活雑貨",culture:"문화·체험|Culture|文化体验|文化體驗|文化体験",stay:"숙박·여행|Stay & travel|住宿旅行|住宿旅行|宿泊・旅行",health:"약국·건강|Health|健康|健康|健康",etc:"기타|Other|其他|其他|その他"};
+const U={title:"TamnaHere|TamnaHere|TamnaHere|TamnaHere|TamnaHere",q:"가게 이름·주소 검색|Search name or address|搜索店名或地址|搜尋店名或地址|店名・住所で検索",all:"전체|All|全部|全部|すべて",qr:"QR 가맹점만|QR shops only|仅QR商户|僅QR商家|QR加盟店のみ",fav:"즐겨찾기|Saved|收藏|收藏|お気に入り",near:"내 주변순|Nearest|离我最近|離我最近|近い順",more:"더 보기|More|更多|更多|もっと見る",
+info:"곳. 탐나는전 가맹점 공공데이터(2026-03-31). 세부 업종은 상호명으로 추정. 외국 결제 앱은 직원에게 확인하세요.| shops. Public Tamnaneun-jeon data (2026-03-31). Sub-categories are guessed from names. Ask staff about foreign payment apps.|家。公开加盟店数据（2026-03-31）。细分类别按店名推测。境外支付请询问店员。|家。公開加盟店資料（2026-03-31）。細分類別依店名推測。境外支付請詢問店員。|店。公開加盟店データ（2026-03-31）。細分類は店名からの推定。海外決済は店員に確認してください。",
+est:"동 경계 추정|district estimated|区域推测|區域推測|地区は推定",qrok:"탐나는전 QR 가맹|Tamnaneun-jeon QR|支持耽罗钱QR|支援耽羅幣QR|タムナヌンジョンQR",say:"직원에게 보여주기|Show to staff|出示给店员|出示給店員|店員に見せる",loc:"위치를 사용할 수 없거나 가게 좌표가 아직 없어요.|Location or shop coordinates unavailable.|无法使用定位或尚无店铺坐标。|無法使用定位或尚無店鋪座標。|位置情報か店舗座標がありません。"};
+const FOOD=["cafe","bakery","dessert","korean","noodle","meat","seafood","snack","world","bar"];
+let L_=1,cat="",qr=false,cp=false,good=false,onlyFav=false,me=null,n=30,fav=[];try{fav=JSON.parse(localStorage.getItem("fav"))||[]}catch(e){}
+const $=i=>document.getElementById(i),t=s=>s.split("|")[L_],esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const CO=typeof COORDS!=="undefined"?COORDS:{};
+const S=DATA.map(r=>({name:r[0],addr:r[1],c:r[2],qr:r[3],cash:r[4],est:r[5],id:r[0]+"|"+r[1],p:CO[r[1]]}));
+const hasCp=s=>[...s.id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%10<3;
+let used=[];try{used=JSON.parse(localStorage.getItem("used"))||[]}catch(e){}
+const menuOf=s=>MENU[s.name];
+const NM=typeof NAMES!=="undefined"?NAMES:{};
+const tr=s=>{const v=NM[s.name];if(L_===0||!v)return"";const hint=v[1]?v[1].split("|")[L_-1]:t(C[s.c]);return v[0]+" · "+hint};
+const sub=s=>tr(s)?`<div class="tr">${esc(tr(s))}</div>`:"";
+const km=(a,b)=>Math.hypot((a[0]-b[0])*111,(a[1]-b[1])*93);
+let map,layer;
+if(Object.keys(CO).length&&window.L){map=L.map("map").setView([33.513,126.526],16);map.setMaxZoom(19);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap",maxZoom:19}).addTo(map);layer=(L.markerClusterGroup?L.markerClusterGroup({maxClusterRadius:40,showCoverageOnHover:false,spiderfyDistanceMultiplier:1.4,iconCreateFunction:c=>{const n=c.getAllChildMarkers().reduce((a,m)=>a+m.options.n,0);return L.divIcon({className:"many",html:n,iconSize:[34,30]})}}):L.layerGroup()).addTo(map)}else{$("map").innerHTML='<iframe title="map" src="https://www.openstreetmap.org/export/embed.html?bbox=126.519%2C33.509%2C126.533%2C33.518&layer=mapnik"></iframe>'}
+const Q={mix:"착한가격업소 데이터에만 있는 가게가 함께 표시됩니다.|Some shops come only from Good Price Store data.|部分店铺仅来自平价商户数据。|部分店鋪僅來自平價商家資料。|一部の店は優良価格店データのみに掲載されています。",grip:"지도 크기 조절|Resize map|调整地图大小|調整地圖大小|地図の大きさを変更",open:"AI 안내원|AI guide|AI向导|AI嚮導|AIガイド",good:"착한가격 가게|Good Price shops|平价优秀商户|平價優良商家|優良価格店",badge:"착한가격업소|Good Price Store|平价优秀商户|平價優良商家|優良価格店",menu:"메뉴·주문|Menu & order|菜单点餐|菜單點餐|メニュー・注文",asof:"공공데이터 2026-09 기준. 가격은 달라질 수 있어요.|Public data as of Sept 2026. Prices may differ.|公共数据（2026年9月）。价格可能有变。|公共資料（2026年9月）。價格可能有變。|公共データ2026年9月時点。価格は変わる場合があります。",tap:"메뉴를 누르면 직원에게 보여줄 주문 화면이 나와요.|Tap a dish to show your order to staff.|点击菜品，向店员出示点单。|點擊菜品，向店員出示點單。|料理をタップして店員に注文を見せましょう。",hi:"원하는 것을 말해 주세요. 입력한 내용은 AI에게 전송됩니다.|Tell me what you want. Your message is sent to an AI.|请告诉我您的需求。内容将发送给AI。|請告訴我您的需求。內容將傳送給AI。|ご希望を教えてください。入力内容はAIに送信されます。",ex:"1만 원 이하 점심 추천해줘|Lunch under 10,000 won, please|推荐1万韩元以下的午餐|推薦1萬韓元以下的午餐|1万ウォン以下のランチを教えて",send:"보내기|Send|发送|傳送|送信",close:"닫기|Close|关闭|關閉|閉じる",wait:"찾는 중…|Looking…|查找中…|查找中…|検索中…",err:"AI 안내원에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.|Could not reach the AI guide. Please try again.|无法连接AI向导，请稍后再试。|無法連接AI嚮導，請稍後再試。|AIガイドに接続できません。後でお試しください。",route:"지도에 코스 그리기|Show route on map|在地图显示路线|在地圖顯示路線|地図にルート表示"};
+function menu(s){const m=menuOf(s);if(!m)return"";return `<span class="tag good">${t(Q.badge)}</span><details class="menu"><summary>${t(Q.menu)}</summary><small>${t(Q.tap)}</small>${m.map((x,i)=>`<button data-order="${i}" data-shop="${esc(s.name)}">${esc(L_&&x[2].length?x[2][L_-1]+" ("+x[0]+")":x[0])} · ₩${x[1].toLocaleString()}</button>`).join("")}<div class="order"></div><small>${t(Q.asof)}</small></details>`}
+let picks=[];
+function amounts(x){const out=[];const take=(re,f)=>{x=x.replace(re,(...m)=>{out.push(f(m));return" "})};const num=v=>+v.replace(/,/g,"");
+take(/(\d+)\s*[만万萬]\s*(?:(\d)\s*[천千])?\s*(?:원|ウォン|韩元|韓元)/g,m=>m[1]*10000+(+m[2]||0)*1000);
+take(/(?<![\d가-힣])만\s*(?:(\d)\s*천\s*)?원/g,m=>10000+(+m[1]||0)*1000);
+take(/(\d)\s*[천千]\s*(?:원|ウォン|韩元|韓元)/g,m=>m[1]*1000);
+take(/(?:₩|KRW)\s*(\d[\d,]{2,})/gi,m=>num(m[1]));
+take(/(\d+)\s*k\s*(?:won|krw)/gi,m=>m[1]*1000);
+take(/(\d[\d,]{2,})\s*(?:원|won|krw|ウォン|韩元|韓元)/gi,m=>num(m[1]));
+return out}
+const X={warn:"⚠ 답변 속 금액 중 데이터에서 확인되지 않는 것이 있어요. 가게 카드의 가격과 링크를 확인해 주세요.|⚠ Some amounts in this answer are not confirmed by our data. Check the shop card and link.|⚠ 回答中部分金额无法用数据核实，请查看店铺卡片和链接。|⚠ 回答中部分金額無法用資料核實，請查看店家卡片和連結。|⚠ 回答内の一部の金額はデータで確認できません。店舗カードとリンクをご確認ください。",nop:"실제 가격은 네이버 지도에서 확인|Check the actual price on NAVER Map|实际价格请在NAVER地图确认|實際價格請在NAVER地圖確認|実際の価格はNAVERマップで確認",chk:"최신 가격은 네이버 지도에서 확인|Check current prices on NAVER Map|最新价格请在NAVER地图确认|最新價格請在NAVER地圖確認|最新価格はNAVERマップで確認",fresh:"새 대화|New chat|新对话|新對話|新しい会話",stop:"■ 중단|■ Stop|■ 停止|■ 停止|■ 停止",retry:"↻ 다시 시도|↻ Try again|↻ 重试|↻ 重試|↻ 再試行",stopped:"(중단됨)|(stopped)|（已停止）|（已停止）|（停止しました）",busy:"요청이 많아요. 1분 뒤 다시 시도해 주세요.|Too many requests. Try again in a minute.|请求过多，请1分钟后重试。|請求過多，請1分鐘後重試。|リクエストが多すぎます。1分後にお試しください。",
+s2:"점심 먹고 카페랑 기념품 가게까지 코스 짜줘|Plan lunch, then a cafe and a souvenir shop|午餐后去咖啡店和纪念品店，帮我排路线|午餐後去咖啡店和紀念品店，幫我排路線|ランチの後、カフェとお土産屋を回るコースを教えて",s3:"감귤이나 제주 특산품은 어디서 사?|Where can I buy tangerines or local specialties?|哪里可以买柑橘或济州特产？|哪裡可以買柑橘或濟州特產？|みかんや済州の特産品はどこで買えますか？"};
+let msgs=[];try{msgs=(JSON.parse(localStorage.getItem("chat"))||[]).filter(m=>m&&typeof m.text==="string")}catch(e){}
+msgs.forEach(m=>{if(m.wait){delete m.wait;m.stopped=true}});
+const keep=()=>{try{localStorage.setItem("chat",JSON.stringify(msgs.slice(-40)))}catch(e){}};
+let busy=false,ctl=null;const origin=()=>here?here.p:course?course.start:picked?picked.p:MARKET;
+const rich=x=>esc(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^#+ */gm,"");
+const shown_=x=>x.split(/\s*SHOPS\s*:/)[0].replace(/\n\s*(S(H(O(PS?)?)?)?)?$/,"").trim();
+const shopsIn=x=>{const m=x.match(/SHOPS\s*:([^\n]*)/);return m?[...new Set(m[1].split("|").map(n=>n.trim()))].map(n=>S.find(s=>s.name===n)).filter(Boolean).slice(0,5):[]};
+const priceLine=s=>(menuOf(s)||[]).slice().sort((a,b)=>a[1]-b[1]).slice(0,3).map(x=>esc(L_&&x[2].length?x[2][L_-1]:x[0])+" ₩"+x[1].toLocaleString()).join(" · ");
+function unsure(i){const m=msgs[i],ok=new Set(amounts(msgs[i-1]?.text||""));shopsIn(m.text).forEach(s=>(menuOf(s)||[]).forEach(x=>ok.add(x[1])));return amounts(shown_(m.text)).some(v=>!ok.has(v))}
+function bubble(m,i){if(m.role==="user")return `<div class="msg u">${esc(m.text)}</div>`;
+const list=m.wait?[]:shopsIn(m.text),last=i===msgs.length-1;
+let h=rich(shown_(m.text))||(m.wait?`<span class="dots">${t(Q.wait)}</span>`:"");
+if(!m.wait&&unsure(i))h+=`<small class="warn">${t(X.warn)}</small>`;
+if(m.err)h+=(h?"<br>":"")+t(m.err===429?X.busy:Q.err);if(m.stopped)h+=` <small>${t(X.stopped)}</small>`;
+h+=list.map(s=>`<button class="shop" data-go="${esc(s.id)}"><b>${esc(s.name)}</b>${sub(s)}${menuOf(s)?`<small>${priceLine(s)}</small>`:""}</button><a class="l nv" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${encodeURIComponent("제주 "+s.name)}">${t(menuOf(s)?X.chk:X.nop)} ↗</a>`).join("");
+if(list.some(s=>s.p))h+=`<button class="on" data-chat="route" data-i="${i}">${t(Q.route)}</button>`;
+if(last&&(m.err||m.stopped))h+=` <button data-chat="retry">${t(X.retry)}</button>`;
+return `<div class="msg">${h}</div>`}
+function draw(stick){const log=$("log");if(!log)return;const at=log.scrollTop,end=log.scrollHeight-at-log.clientHeight<60;
+log.innerHTML=`<div class="msg">${t(Q.hi)}</div>`+msgs.map(bubble).join("")+(msgs.length?"":`<div class="sug">${[Q.ex,X.s2,X.s3].map((x,i)=>`<button data-chat="sug" data-i="${i}">${t(x)}</button>`).join("")}</div>`);
+log.scrollTop=stick||end?1e9:at;const b=$("sendb");b.textContent=busy?t(X.stop):t(Q.send);b.dataset.chat=busy?"stop":"";b.type=busy?"button":"submit"}
+let chatLang=null,scrollAt=1e9;
+function openChat(){if(chatLang!==L_){const old=$("ask")?$("ask").value:"";chatLang=L_;$("chat").innerHTML=`<p class="chead"><button data-chat="close">← ${t(Q.close)}</button><button data-chat="new">${t(X.fresh)}</button></p><div id="log" aria-live="polite"></div><form><textarea id="ask" rows="2" maxlength="300" aria-label="${t(Q.hi)}"></textarea><button class="on" id="sendb">${t(Q.send)}</button></form>`;$("ask").value=old}
+$("chat").hidden=false;draw();$("log").scrollTop=scrollAt;if(!history.state?.chat)history.pushState({chat:1},"")}
+function shut(){if($("chat").hidden)return;scrollAt=$("log").scrollTop;$("chat").hidden=true;if(history.state?.chat)history.back()}
+addEventListener("popstate",()=>{if(!$("chat").hidden){scrollAt=$("log").scrollTop;$("chat").hidden=true}});
+async function ask(q){if(!q||busy)return;busy=true;
+const past=[];for(let i=0;i<msgs.length-1;i++){const a=msgs[i],b=msgs[i+1];if(a.role==="user"&&b.role==="assistant"&&!b.err&&b.text)past.push({role:"user",text:a.text},{role:"assistant",text:b.text})}
+const m={role:"assistant",text:"",wait:true};msgs.push({role:"user",text:q},m);keep();draw(true);
+ctl=new AbortController();let timer,late=false;const alive=()=>{clearTimeout(timer);timer=setTimeout(()=>{late=true;ctl.abort()},30000)};
+try{alive();const r=await fetch("/api/chat",{method:"POST",signal:ctl.signal,headers:{"content-type":"application/json"},body:JSON.stringify({q,lang:L_,from:origin(),history:past.slice(-8)})});if(!r.ok)throw r.status;
+const rd=r.body.getReader(),dec=new TextDecoder();for(;;){const{done,value}=await rd.read();if(done)break;alive();m.text+=dec.decode(value,{stream:true});draw()}
+if(!shown_(m.text))throw 0}catch(e){if(e&&e.name==="AbortError"&&!late)m.stopped=true;else m.err=e===429?429:1}
+clearTimeout(timer);delete m.wait;busy=false;if(msgs.includes(m)){keep();draw()}}
+function chatAct(d){const a=d.chat;
+if(a==="open")openChat();else if(a==="close")shut();else if(a==="stop")ctl&&ctl.abort();
+else if(a==="new"){ctl&&ctl.abort();msgs=[];busy=false;keep();draw(true)}
+else if(a==="sug")ask(t([Q.ex,X.s2,X.s3][+d.i]));
+else if(a==="retry"){if(!busy){msgs.pop();const u=msgs.pop();u&&ask(u.text)}}
+else if(a==="route"){const list=shopsIn(msgs[+d.i].text).filter(s=>s.p);shut();dest=null;course={start:origin(),list};render()}}
+function send(){const i=$("ask"),q=i.value.trim();if(!q||busy)return;i.value="";ask(q)}
+document.addEventListener("submit",e=>{e.preventDefault();send()});
+document.addEventListener("keydown",e=>{if(e.target.id==="ask"&&e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();send()}});
+{const g=$("grip"),box=g.previousElementSibling;let y0=null,h0=0,moved=false;
+const size=px=>{const max=box.parentNode.clientHeight-g.offsetHeight;box.style.height=Math.max(130,Math.min(max,px))+"px";map&&map.invalidateSize()};
+const toggle=()=>size(box.offsetHeight>box.parentNode.clientHeight*.7?box.parentNode.clientHeight*.38:1e6);
+g.onpointerdown=e=>{y0=e.clientY;h0=box.offsetHeight;moved=false;g.setPointerCapture(e.pointerId)};
+g.onpointermove=e=>{if(y0===null)return;if(Math.abs(e.clientY-y0)>6)moved=true;if(moved)size(h0+e.clientY-y0)};
+g.onpointerup=()=>{if(y0!==null&&!moved)toggle();y0=null};g.onpointercancel=()=>{y0=null};
+g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}}}
+function card(s){const q=encodeURIComponent(s.addr.replace(/ (지하|\d+[~,]?\d*층).*$/,""));
+const says=(FOOD.includes(s.c)?["추천 메뉴가 뭐예요?"]:["이거 얼마예요?"]).concat("해외 결제 앱으로 계산할 수 있어요?");
+return `<div class="card"><div class="head"><div><b lang="ko">${esc(s.name)}</b>${sub(s)}</div><button data-fav="${esc(s.id)}" aria-pressed="${fav.includes(s.id)}" aria-label="save">${fav.includes(s.id)?"★":"☆"}</button></div><small>${[tr(s)?"":t(C[s.c]),s.est?t(U.est):"",me&&s.p?Math.round(km(me,s.p)*1000)+"m":""].filter(Boolean).join(" · ")}</small><br>${s.qr?`<span class="tag">QR</span>`:""}${hasCp(s)?`<span class="tag demo">${t(W.cpt)}</span><details><summary>${t(W.cpu)}</summary><div class="coupon"><b>${t(W.cpn)}</b><div lang="ko">시연용 예시 화면입니다. 실제 할인은 없습니다.</div>${used.includes(s.id)?`<b>✓ ${t(W.done)}</b>`:`<button data-use="${esc(s.id)}">${t(W.cpb)}</button>`}</div></details>`:""}<div lang="ko">${esc(s.addr)}</div>${menu(s)}${s.p?`<button class="nav" data-nav="${esc(s.id)}">🚶 ${t(W.nav)}</button><br>`:""}<a class="l" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">NAVER Map</a><a class="l" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Google Maps</a><details><summary>${t(U.say)}</summary>${says.map(x=>`<div class="say" lang="ko">${x}</div>`).join("")}</details></div>`}
+const W={title:"어떤 원도심 산책을 원하세요?|Plan your old-town walk|定制您的老城漫步|定制您的老城漫步|旧市街の散歩プラン",want:"하고 싶은 것 (여러 개 선택)|What do you want? (pick any)|想做什么（可多选）|想做什麼（可複選）|したいこと（複数可）",meal:"식사|Meal|用餐|用餐|食事",sweet:"카페·디저트|Cafe & sweets|咖啡甜点|咖啡甜點|カフェ・スイーツ",gift:"기념품·감귤|Souvenirs & fruit|纪念品水果|紀念品水果|お土産・果物",style:"패션·뷰티|Fashion & beauty|时尚美妆|時尚美妝|ファッション・美容",night:"한잔|Drinks|小酌|小酌|お酒",time:"둘러볼 시간|Time you have|游览时间|遊覽時間|散策時間",h1:"1시간|1 hour|1小时|1小時|1時間",h2:"2시간|2 hours|2小时|2小時|2時間",h4:"반나절|Half day|半天|半天|半日",from:"출발 위치|Start from|出发地点|出發地點|出発地",gps:"내 현재 위치|My location|我的位置|我的位置|現在地",market:"동문시장|Dongmun Market|东门市场|東門市場|東門市場",go:"코스 추천받기|Get my course|推荐路线|推薦路線|コースを提案",skip:"전체 가게 둘러보기|Browse all shops|浏览全部店铺|瀏覽全部店鋪|全店舗を見る",again:"다른 코스|Another course|换一条|換一條|別のコース",edit:"취향 다시 고르기|Change choices|重新选择|重新選擇|条件を変更",line:"점선은 직선 연결이며 실제 길이 아닙니다. 영업 여부는 확인되지 않았습니다.|Dashed lines are straight links, not walking paths. Opening hours are not verified.|虚线仅为直线连接，并非实际路线。营业时间未经核实。|虛線僅為直線連接，並非實際路線。營業時間未經核實。|点線は直線で、実際の道ではありません。営業状況は未確認です。",walk:"도보 약|Walk about|步行约|步行約|徒歩 約",min:"분| min|分钟|分鐘|分",note:"지도 데이터로 계산한 추정 경로입니다. 계단이 있을 수 있고 영업 여부는 확인되지 않았습니다.|Estimated route from map data. It may include stairs. Opening hours are not verified.|根据地图数据估算的路线，可能有台阶。营业时间未经核实。|依地圖資料估算的路線，可能有階梯。營業時間未經核實。|地図データによる推定ルートです。階段を含む場合があります。営業状況は未確認です。",type:"직접 입력|Type a place|手动输入|手動輸入|場所を入力",map:"지도에서 선택|Pick on map|在地图上选择|在地圖上選擇|地図で選ぶ",ph:"장소·가게 이름이나 주소|Place, shop or address|地点、店名或地址|地點、店名或地址|場所・店名・住所",none:"검색 결과가 없어요. 지도에서 선택해 보세요.|No match. Try picking on the map.|没有结果，请在地图上选择。|沒有結果，請在地圖上選擇。|該当なし。地図で選んでください。",tap:"지도를 눌러 출발 위치를 정하세요.|Tap the map to set your start.|点击地图设置出发地点。|點擊地圖設定出發地點。|地図をタップして出発地を指定してください。",out:"원도심 안에서 선택해 주세요.|Please pick a point in the old town.|请在老城区内选择。|請在老城區內選擇。|旧市街の中を選んでください。",cpf:"쿠폰 (시연)|Coupons (demo)|优惠券（演示）|優惠券（示範）|クーポン（デモ）",cpt:"시연용 쿠폰|Demo coupon|演示优惠券|示範優惠券|デモクーポン",cpu:"쿠폰 사용|Use coupon|使用优惠券|使用優惠券|クーポンを使う",cpn:"예시 쿠폰이며 실제 할인은 없습니다.|Sample only. No real discount.|仅为示例，并无实际优惠。|僅為範例，並無實際優惠。|これは見本で、実際の割引はありません。",cpb:"사용 처리 (시연)|Mark as used (demo)|标记已使用（演示）|標記已使用（示範）|使用済みにする（デモ）",done:"사용 완료 (시연)|Used (demo)|已使用（演示）|已使用（示範）|使用済み（デモ）",plan:"길찾기|Route|路线|路線|ルート",to:"도착|Destination|目的地|目的地|目的地",nav:"여기로 길찾기|Directions here|导航到这里|導航到這裡|ここへの経路",from2:"출발지 바꾸기|Change start|更改出发地|更改出發地|出発地を変更",live:"내 위치 보기|Live location|实时位置|即時位置|現在地を表示",stop:"위치 끄기|Stop location|关闭定位|關閉定位|現在地をオフ",wait:"위치를 찾는 중…|Finding you…|正在定位…|正在定位…|位置を取得中…",on:"내 위치를 표시하고 있어요.|Showing your location.|正在显示您的位置。|正在顯示您的位置。|現在地を表示中です。",next:"다음|Next|下一站|下一站|次",arrive:"도착했어요!|You have arrived!|已到达！|已抵達！|到着しました！",far:"원도심 안에서만 실시간 위치를 쓸 수 있어요.|Live location works only inside the old town.|实时位置仅限老城区内使用。|即時位置僅限老城區內使用。|現在地表示は旧市街内でのみ使えます。",away:"현재 위치가 원도심 밖이라 동문시장에서 출발합니다.|You are outside the old town, so the course starts at Dongmun Market.|您不在老城区，路线从东门市场出发。|您不在老城區，路線從東門市場出發。|旧市街の外にいるため、東門市場から出発します。",dist:"직선거리 약|Straight-line about|直线距离约|直線距離約|直線距離 約"};
+const KIND={meal:["korean","noodle","meat","seafood","snack","world"],sweet:["cafe","bakery","dessert"],gift:["souvenir","fruit"],style:["clothes","shoes","accessory","beauty"],night:["bar"]};
+const MARKET=[33.5128,126.5282];let want=["meal","sweet"],stops=3,from="market",course=null,note=false,picked=null,dest=null,cl;const shown=new Set();let watch=null,here=null,meLayer=null,target=null,idx=0,followed=false;
+function onboard(){$("ob").hidden=false;const b=(k,v,on,label)=>`<button data-${k}="${v}" class="${on?"on":""}" aria-pressed="${on}">${label}</button>`;
+$("ob").innerHTML=`<div><h2>TamnaHere</h2><div class="chips">${["한국어","English","简体中文","繁體中文","日本語"].map((x,i)=>b("l",i,i===L_,x)).join("")}</div>${dest?`<h3>${t(W.to)}: ${esc(dest.name)}</h3>`:`<h3>${t(W.title)}</h3><h3>${t(W.want)}</h3>`}${dest?"":`<div class="chips">${Object.keys(KIND).map(k=>b("w",k,want.includes(k),t(W[k]))).join("")}</div><h3>${t(W.time)}</h3><div class="chips">${[[2,"h1"],[3,"h2"],[4,"h4"]].map(([n,k])=>b("s",n,n===stops,t(W[k]))).join("")}</div>`}<h3>${t(W.from)}</h3><div class="chips">${["market","gps","type","map"].map(k=>b("f",k,k===from,t(W[k]))).join("")}</div>${from==="type"?`<input id="st" placeholder="${t(W.ph)}" aria-label="${t(W.ph)}" value="${picked?esc(picked.name):""}"><div id="sr"></div>`:""}<button class="wide on" data-ob="go" ${(dest||want.length)&&(from!=="type"||picked)?"":"disabled"}>${t(dest?W.nav:W.go)}</button><button class="wide" data-ob="skip">${t(W.skip)}</button></div>`}
+const fits=(w,n)=>w==="meal"?!/수산|어물|상회|농산|유통|식육|정육|야채|청과|기름/.test(n):w==="sweet"?!/떡볶이|방앗간/.test(n):true;
+function make(start){if(dest){course={start,list:[dest],single:true};render();return}const used=new Set();let at=start;const out=[];for(let i=0;i<Math.max(stops,want.length);i++){const k=KIND[want[i%want.length]];
+let c=S.filter(s=>s.p&&s.qr&&!s.est&&k.includes(s.c)&&fits(want[i%want.length],s.name)&&!used.has(s.id)&&km(at,s.p)>0.05&&out.every(o=>km(o.p,s.p)>0.05));if(!c.length)continue;const fresh=c.filter(s=>!shown.has(s.id));if(fresh.length)c=fresh;c.sort((a,b)=>km(at,a.p)-km(at,b.p));const s=c[Math.floor(Math.random()*Math.min(5,c.length))];used.add(s.id);shown.add(s.id);out.push(s);at=s.p}course={start,list:out};render()}
+const spots=()=>[...(typeof PLACES!=="undefined"?PLACES:[]).map(([n,a,b])=>({name:n[0],key:n.join(" "),p:[a,b]})),...S.filter(s=>s.p).map(s=>({name:s.name,key:s.name+" "+s.addr,p:s.p}))];
+let found=[];const flat=x=>x.toLowerCase().replace(/\s/g,"");
+document.addEventListener("input",e=>{if(e.target.id!=="st")return;const k=flat(e.target.value);picked=null;document.querySelector('[data-ob="go"]').disabled=true;
+found=k?spots().filter(x=>flat(x.key).includes(k)).slice(0,6):[];
+$("sr").innerHTML=found.length?found.map((x,i)=>`<button data-p="${i}">${esc(x.name)}</button>`).join(""):k?`<small>${t(W.none)}</small>`:""});
+function onPick(e){const x=[e.latlng.lat,e.latlng.lng];if(km(x,MARKET)>1.5){alert(t(W.out));map.once("click",onPick);return}make(x)}
+function begin(){$("ob").hidden=true;note=false;
+if(from==="type"){make(picked.p);return}
+if(from==="map"){if(!layer){alert(t(U.loc));onboard();return}course=null;render();map.setView([33.513,126.526],16);$("info").textContent=t(W.tap);$("list").innerHTML="";$("more").hidden=true;cl&&cl.remove();map.removeLayer(layer);map.once("click",onPick);return}if(from!=="gps"||!navigator.geolocation){make(MARKET);return}
+navigator.geolocation.getCurrentPosition(p=>{const x=[p.coords.latitude,p.coords.longitude];if(km(x,MARKET)>1.5){note=true;make(MARKET)}else make(x)},()=>{alert(t(U.loc));make(MARKET)},{timeout:8000})}
+const R=typeof ROADS!=="undefined"?ROADS:null,ADJ=R?R.n.map(()=>[]):[];
+if(R)R.e.forEach(([a,b])=>{const w=km(R.n[a],R.n[b]);ADJ[a].push([b,w]);ADJ[b].push([a,w])});
+const snap=p=>{let best=0,bd=1e9;R.n.forEach((q,i)=>{const d=km(p,q);if(d<bd){bd=d;best=i}});return[best,bd]};
+function path(a,b){if(!R)return null;const[s,ds]=snap(a),[g,dg]=snap(b);if(ds>0.15||dg>0.15)return null;
+const D=[],P=[],Q=[[0,s]];D[s]=0;
+while(Q.length){const top=Q[0],end=Q.pop();if(Q.length){let i=0;for(;;){let c=2*i+1;if(c>=Q.length)break;if(c+1<Q.length&&Q[c+1][0]<Q[c][0])c++;if(Q[c][0]>=end[0])break;Q[i]=Q[c];i=c}Q[i]=end}
+const[d,u]=top;if(u===g)break;if(d>D[u])continue;for(const[v,w]of ADJ[u]){const nd=d+w;if(D[v]===undefined||nd<D[v]){D[v]=nd;P[v]=u;let i=Q.length;Q.push(0);while(i){const p=(i-1)>>1;if(Q[p][0]<=nd)break;Q[i]=Q[p];i=p}Q[i]=[nd,v]}}}
+if(D[g]===undefined)return null;const line=[];for(let u=g;u!==undefined;u=P[u])line.push(R.n[u]);return{line:[a,...line.reverse(),b],d:D[g]+ds+dg}}
+function guide(){if(meLayer){meLayer.remove();meLayer=null}if(watch===null||!here){$("guide").hidden=watch===null;if(watch!==null)$("guide").textContent=t(W.wait);return}
+if(target!==course){target=course;idx=0}const parts=[L.circle(here.p,{radius:here.acc,stroke:false,fillColor:"#1d6fd8",fillOpacity:.15}),L.circleMarker(here.p,{radius:9,color:"#fff",weight:3,fillColor:"#1d6fd8",fillOpacity:1})];
+let msg=t(W.on);if(course){while(idx<course.list.length&&km(here.p,course.list[idx].p)<0.025)idx++;const s=course.list[idx];
+if(!s)msg=t(W.arrive);else{const r=path(here.p,s.p)||{line:[here.p,s.p],d:km(here.p,s.p)};parts.unshift(L.polyline(r.line,{color:"#1d6fd8",weight:5}));msg=t(W.next)+": "+s.name+(L_&&NM[s.name]?" ("+NM[s.name][0]+")":"")+" · "+Math.round(r.d*1000)+"m · "+Math.max(1,Math.round(r.d*1000/67))+t(W.min)}}
+if(here.acc>50)msg+=" (±"+Math.round(here.acc)+"m)";$("guide").hidden=false;$("guide").textContent=msg;meLayer=L.layerGroup(parts).addTo(map);
+if(!followed){map.setView(here.p,18);followed=true}else if(!map.getBounds().pad(-0.15).contains(here.p))map.panTo(here.p)}
+function stopLive(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=here=null;followed=false;render();guide()}
+function toggleLive(){if(watch!==null){stopLive();return}if(!layer||!navigator.geolocation){alert(t(U.loc));return}
+watch=navigator.geolocation.watchPosition(p=>{const x=[p.coords.latitude,p.coords.longitude];if(km(x,MARKET)>1.5){stopLive();alert(t(W.far));return}here={p:x,acc:p.coords.accuracy};guide()},e=>{if(e.code===1){stopLive();alert(t(U.loc))}},{enableHighAccuracy:true,maximumAge:3000,timeout:15000});render();guide()}
+function showCourse(){let d=0,at=course.start,road=true;const legs=course.list.map(s=>{let r=path(at,s.p);if(!r){road=false;r={line:[at,s.p],d:km(at,s.p),gap:true}}d+=r.d;at=s.p;return r});
+$("info").textContent=(note?t(W.away)+" ":"")+t(road?W.walk:W.dist)+" "+Math.round(d*1000)+"m"+(road?" · "+Math.max(1,Math.round(d*1000/67))+t(W.min):"")+". "+t(road?W.note:W.line);
+$("list").innerHTML=`<p>${course.single?"":`<button data-ob="again">${t(W.again)}</button>`} <button data-ob="edit">${t(course.single?W.from2:W.edit)}</button> <button data-ob="skip">${t(W.skip)}</button></p>`+course.list.map((s,i)=>(course.single?"":`<b>${i+1}</b>`)+card(s)).join("");$("more").hidden=true;
+if(layer){map.removeLayer(layer);cl&&cl.remove();const pts=[course.start,...course.list.map(s=>s.p)];cl=L.layerGroup([...legs.map(r=>L.polyline(r.line,{color:"#e0481a",weight:5,dashArray:r.gap?"6 8":null})),L.circleMarker(course.start,{radius:8,color:"#fff",fillColor:"#1d6fd8",fillOpacity:1}),...course.list.map((s,i)=>L.marker(s.p,{icon:L.divIcon({className:"num",html:course.single?"★":i+1,iconSize:[30,30]})}).bindPopup(esc(s.name)+sub(s)))]).addTo(map);map.fitBounds(legs.flatMap(r=>r.line),{paddingTopLeft:[30,80],paddingBottomRight:[30,30],maxZoom:18})}}
+function saveView(){if(!$("ob").hidden)return;try{sessionStorage.setItem("view",JSON.stringify({l:L_,c:course&&{start:course.start,ids:course.list.map(s=>s.id),single:course.single}}))}catch(e){}}
+function restore(){try{const v=JSON.parse(sessionStorage.getItem("view"));if(!v)return false;L_=v.l;if(v.c){const list=v.c.ids.map(i=>S.find(s=>s.id===i)).filter(s=>s&&s.p);if(list.length)course={start:v.c.start,list,single:v.c.single}}$("ob").hidden=true;return true}catch(e){return false}}
+function render(){queueMicrotask(saveView);queueMicrotask(()=>watch!==null&&guide());const k=$("q").value.trim().toLowerCase();document.documentElement.lang=["ko","en","zh-CN","zh-TW","ja"][L_];$("title").textContent=t(U.title);$("q").placeholder=t(U.q);$("plan").textContent="🧭 "+t(W.plan);$("fab").setAttribute("aria-label",t(Q.open));$("fab").title=t(Q.open);$("grip").setAttribute("aria-label",t(Q.grip));$("live").textContent="📍 "+t(watch===null?W.live:W.stop);$("live").className=watch===null?"":"on";$("live").setAttribute("aria-pressed",watch!==null);$("more").textContent=t(U.more);
+$("cats").innerHTML=[["",U.all],...Object.entries(C).filter(([c])=>S.some(s=>s.c===c))].map(([c,v])=>`<button data-cat="${c}" class="${c===cat?"on":""}">${t(v)}</button>`).join("");
+$("opts").innerHTML=`<button data-o="good" class="${good?"on":""}">${t(Q.good)}</button><button data-o="cp" class="${cp?"on":""}">${t(W.cpf)}</button><button data-o="qr" class="${qr?"on":""}">${t(U.qr)}</button><button data-o="fav" class="${onlyFav?"on":""}">${t(U.fav)}</button><button data-o="near" class="${me?"on":""}">${t(U.near)}</button>`;
+let r=S.filter(s=>(!cat||s.c===cat)&&(!qr||s.qr)&&(!cp||hasCp(s))&&(!good||menuOf(s))&&(!onlyFav||fav.includes(s.id))&&(s.name+s.addr+(NM[s.name]?NM[s.name].join(" "):"")).toLowerCase().includes(k));
+r.sort((a,b)=>me?(a.p?km(me,a.p):1e9)-(b.p?km(me,b.p):1e9):a.name.localeCompare(b.name,"ko"));
+if(course){showCourse();return}cl&&cl.remove();layer&&map.addLayer(layer);
+$("info").textContent=r.length+t(U.info);$("info").textContent+=" "+t(Q.mix);$("list").innerHTML=r.slice(0,n).map(card).join("");$("more").hidden=r.length<=n;
+if(layer){layer.clearLayers();const g={};r.filter(s=>s.p).forEach(s=>(g[s.p]=g[s.p]||[]).push(s));
+Object.values(g).forEach(a=>{if(a.length>12)L.marker(a[0].p,{n:a.length,icon:L.divIcon({className:"many",html:a.length,iconSize:[34,30]})}).bindPopup(`<div class="pop">${a.map(pick).join("")}</div>`,{maxHeight:160}).addTo(layer);
+else a.forEach(s=>L.marker(s.p,{n:1,title:s.name,icon:L.divIcon({className:"pin",iconSize:[18,18]})}).bindPopup(`<div class="pop">${pick(s)}</div>`).addTo(layer))})}}
+const pick=s=>`<button data-go="${esc(s.id)}"><b>${esc(s.name)}</b>${sub(s)}<small>${t(C[s.c])} ›</small></button>`;
+$("q").oninput=()=>{course=null;n=30;render()};$("lang").onchange=e=>{L_=+e.target.value;render()};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.order){const x=MENU[d.shop][+d.order];b.parentNode.querySelector(".order").innerHTML=`<div class="say" lang="ko">${esc(x[0])}${/숙박|인실/.test(x[0])?" 이용할 수 있나요?":" 하나 주세요."}</div>`;return}
+if(d.chat){e.preventDefault();chatAct(d);return}
+if(d.go)shut();
+if(d.live){toggleLive();return}
+if(map)map.off("click",onPick);
+if("p" in d){picked=found[+d.p];onboard();return}
+if("l" in d){L_=+d.l;$("lang").value=d.l;onboard();render();return}
+if("w" in d){want=want.includes(d.w)?want.filter(x=>x!==d.w):[...want,d.w];onboard();return}
+if("s" in d){stops=+d.s;onboard();return}
+if("f" in d){from=d.f;onboard();return}
+if(d.nav){dest=S.find(s=>s.id===d.nav);onboard();return}
+if(d.ob){if(d.ob==="plan"){dest=null;onboard()}else if(d.ob==="go")begin();else if(d.ob==="again")make(course.start);else if(d.ob==="edit")onboard();else{$("ob").hidden=true;course=null;dest=null;render();map&&map.setView([33.513,126.526],16)}return}
+if("cat" in d||d.o)course=null;
+if("cat" in d){cat=d.cat;n=30}else if(d.o==="qr")qr=!qr;else if(d.o==="good")good=!good;else if(d.o==="cp")cp=!cp;else if(d.o==="fav")onlyFav=!onlyFav;
+else if(d.o==="near"){if(me){me=null}else if(Object.keys(CO).length&&navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];render()},()=>alert(t(U.loc)));return}else{alert(t(U.loc));return}}
+else if(d.fav){fav=fav.includes(d.fav)?fav.filter(x=>x!==d.fav):[...fav,d.fav];try{localStorage.setItem("fav",JSON.stringify(fav))}catch(x){}}
+else if(d.go){$("list").innerHTML=card(S.find(s=>s.id===d.go));$("more").hidden=true;document.querySelector(".sheet").scrollTop=0;return}
+else if(d.use){if(!used.includes(d.use))used.push(d.use);try{localStorage.setItem("used",JSON.stringify(used))}catch(x){}b.outerHTML=`<b>✓ ${t(W.done)}</b>`;return}
+else if(b.id==="more")n+=30;render()});
+const back=restore();$("lang").value=L_;render();if(!back)onboard();
+if(history.state?.chat)openChat();
+</script></body></html>
